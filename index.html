@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>crud</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>crud</h1>
+    <h2>Product management System</h2>
+    <div  class="container" >
+
+        <div class="modal">
+            <div class="modal-content">
+                <h2>Are you sure you want to delete this product?</h2>
+                <button id="confirmDelete">Yes</button>
+                <button id="cancelDelete">No</button>
+            </div>
+        </div>
+            <div class="deleteAllModal">
+            <div class="modal-content">
+                <h2>Are you sure you want to delete All products?</h2>
+                <button id="confirmDeleteAll" >Yes</button>
+                <button id="cancelDeleteAll">No</button>
+            </div>
+        </div>
+        <input required  type="text" id="title" placeholder="Product Name">
+        <div class="price" id="price">
+            <input   onkeyup="TotalPrice()" type="number"  id="productPrice" placeholder="Product Price">
+            <input   onkeyup="TotalPrice()" type="number"  id="taxes" placeholder="taxes">
+            <input   onkeyup="TotalPrice()" type="number"  id="ads" placeholder="ads">
+            <input   onkeyup="TotalPrice()" type="number"  id="discount" placeholder="discount">
+            <p>Total Price : <span id="totalPrice"></span></p>
+        </div>
+
+        <input  type="number" min="0" name="count" id="count" placeholder="count">
+        <input  type="text" name="category" id="category" placeholder="category">
+        <button id="addProduct">Add Product</button>
+
+        <input type="text" name="search" id="search" placeholder="search" onkeyup="searchProduct()">
+
+        <div class="search">
+
+            <button id="searchByName" onclick="nameSearch(this.id)">Search by Name</button>
+            <button id="searchByCategory" onclick="categorySearch(this.id)">Search by Category</button>
+        </div>
+        <button id="deleteAll">Delete All <span id="deleteAllCount"></span></button>
+        <table>
+            <thead>
+                <th>id</th>
+                <th>Title</th>
+                <th>Price</th>
+                <th>taxes</th>
+                <th>ads</th>
+                <th>discount</th>
+                <th>Category</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </thead>
+            <tbody id="tableBody">
+
+            </tbody>
+
+        </table>
+
+
+
+        <div id="pagination">
+
+        </div>
+
+    </form> 
+
+
+
+    <script src="index.js"></script>
+</body>
+
+</html>

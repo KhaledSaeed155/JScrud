@@ -1,0 +1,19 @@
+Project: CRUD Product Management System
+
+Developed a fully functional web-based Product Management System using HTML, CSS, and JavaScript. The system allows users to create, read, update, and delete products with real-time updates and dynamic calculations. Key features include:
+
+Dynamic CRUD Operations: Add multiple products at once, update existing items, and delete single or all products.
+
+Validation: Ensures all required fields are correctly filled before submission, preventing invalid data entry.
+
+Search & Filter: Real-time search by product name or category.
+
+Pagination: Efficiently displays large datasets by dividing products across multiple pages.
+
+Interactive Modals: Confirmation modals for delete operations to prevent accidental data loss.
+
+Total Price Calculation: Automatically calculates product total considering price, taxes, ads, and discounts.
+
+Local Storage: Persisted data using Web Storage API, allowing products to remain after page reloads.
+
+Responsive Design: Modern, clean UI using CSS with interactive hover effects and user-friendly layout.
