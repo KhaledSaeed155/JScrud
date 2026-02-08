@@ -263,3 +263,51 @@ table button {
         opacity: 1;
     }
 }
+
+
+/* ================== Responsive Table (Professional) ================== */
+
+/* Wrapper */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 20px;
+}
+
+/* Table */
+table {
+    min-width: 900px; /* يمنع تكسير الأعمدة */
+    border-collapse: collapse;
+}
+
+/* Scrollbar Styling */
+.table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: #1e1e1e;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #00bcd4;
+    border-radius: 10px;
+}
+
+/* Mobile Enhancements */
+@media (max-width: 768px) {
+
+    table th,
+    table td {
+        white-space: nowrap;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    table button {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+}
