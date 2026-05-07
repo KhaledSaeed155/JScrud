@@ -1,15 +1,4 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body{
-    font-family: 'Poppins', sans-serif;
-    background-color: #000;
-    color: #fff;
-    scroll-behavior: smooth;
-}
-/* Global Reset */
+/* ================= Reset ================= */
 * {
     margin: 0;
     padding: 0;
@@ -17,82 +6,96 @@ body{
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Body */
+/* ================= Body ================= */
 body {
     background-color: #121212;
     color: #e0e0e0;
     min-height: 100vh;
+    scroll-behavior: smooth;
 }
 
-/* Headings */
+/* ================= Headings ================= */
 h1, h2 {
     text-align: center;
     margin: 15px 0;
     color: #ffffff;
 }
 
-/* Container */
+h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 1.1rem;
+    color: #aaa;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+/* ================= Container ================= */
 .container {
     width: 90%;
     max-width: 1000px;
-    margin: auto;
+    margin: 20px auto 40px;
     background-color: #1e1e1e;
-    padding: 20px;
+    padding: 24px;
     border-radius: 10px;
 }
 
-/* Inputs */
+/* ================= Inputs ================= */
 input {
     width: 100%;
-    padding: 10px;
+    padding: 10px 12px;
     margin: 8px 0;
     background-color: #2a2a2a;
     border: 1px solid #444;
     border-radius: 5px;
     color: #fff;
     outline: none;
+    transition: border-color 0.25s;
 }
 
 input::placeholder {
-    color: #aaa;
+    color: #888;
 }
 
 input:focus {
     border-color: #00bcd4;
-
 }
 
-input:hover {
+input:hover:not(:focus) {
     border-color: #00bcd4;
-    transition: 0.3s;
-    transform: scale(1.1);
 }
 
-/* Price Section */
+/* ================= Price Section ================= */
 .price {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
+    margin: 4px 0;
 }
 
 .price input {
-    flex: 1;
+    flex: 1 1 120px;
+    margin: 0;
 }
 
 .price p {
     width: 100%;
-    margin-top: 10px;
+    margin-top: 6px;
     font-weight: bold;
+    color: #ccc;
 }
 
 #totalPrice {
-    color: #e0e0e0;
-    padding: 3px;
-    
+    color: #00bcd4;
+    font-size: 1.05rem;
 }
 
-/* Buttons */
+/* ================= Buttons ================= */
 button {
     width: 100%;
     padding: 10px;
@@ -103,7 +106,7 @@ button {
     border-radius: 5px;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.3s;
+    transition: background-color 0.25s, color 0.25s;
 }
 
 button:hover {
@@ -111,179 +114,58 @@ button:hover {
     color: #fff;
 }
 
-/* Search Buttons */
-#searchByName,
-#searchByCategory {
-    width: 49%;
-}
-.search{
-    display: flex;
-    gap: 10px;
+/* ================= Add / Update Button ================= */
+#addProduct {
+    background-color: #00bcd4;
+    color: #000;
 }
 
-#searchByName {
-    margin-right: 2%;
-}
-
-/* Table */
-table {
-    width: 100%;
-    margin-top: 20px;
-    border-collapse: collapse;
-    text-align: center;
-}
-
-table th {
-    background-color: #333;
-    padding: 10px;
-    color: #00bcd4;
-}
-
-table td {
-    padding: 10px;
-    border-bottom: 1px solid #444;
-}
-
-/* Update & Delete buttons inside table */
-table button {
-    width: auto;
-    padding: 5px 10px;
-    margin: 0;
-}
-
-#update {
-    background-color: green;
-    color: #fff;
-}
-#update:hover {
-    background-color: rgba(0, 128, 0, 0.521);
-}
-
-#delete {
-    background-color: #f44336;
-    color: #fff;
-}
-
-
-#delete:hover {
-    background-color: #d32f2f;
-}
-#deleteAll{
+/* ================= Delete All Button ================= */
+#deleteAll {
     display: none;
-}
-#pagination{
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-}
-#pagination button{
-    margin: 0 5px;
-    padding: 5px 10px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: 0.3s;
-    width: 30px;
-}
-
-/* ///////////////////// */
-/* Modal Overlay */
-.modal , .deleteAllModal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(0.5px);
-    display: none; /* shown by JS */
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-/* Modal Box */
-.modal-content  {
-    background: #1e1e1e;
-    color: #fff;
-    width: 90%;
-    max-width: 420px;
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #00bcd4;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-    text-align: center;
-    animation: modalFadeIn 0.3s ease;
-}
-
-/* Modal Title */
-.modal-content h2 {
-    font-size: 18px;
-    margin-bottom: 20px;
-    color: #f5f5f5;
-}
-
-/* Modal Buttons */
-.modal-content button {
-    width: 45%;
-    padding: 10px;
-    margin: 5px;
-    border-radius: 8px;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-/* Confirm Button */
-#confirmDelete {
     background-color: #e53935;
     color: #fff;
 }
 
-#confirmDelete:hover {
+#deleteAll:hover {
     background-color: #c62828;
 }
 
-/* Cancel Button */
-#cancelDelete {
-    background-color: #424242;
+/* ================= Search Input ================= */
+#search {
+    margin-top: 16px;
+}
+
+/* ================= Search Buttons ================= */
+.search {
+    display: flex;
+    gap: 10px;
+}
+
+#searchByName,
+#searchByCategory {
+    flex: 1;
+    margin: 6px 0;
+}
+
+/* Active search mode indicator */
+.active-search {
+    background-color: #007c8a;
     color: #fff;
+    box-shadow: 0 0 0 2px #00bcd4;
 }
 
-#cancelDelete:hover {
-    background-color: #616161;
-}
-
-/* Animation */
-@keyframes modalFadeIn {
-    from {
-        transform: translateY(-20px) scale(0.95);
-        opacity: 0;
-    }
-    to {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
-}
-
-
-/* ================== Responsive Table (Professional) ================== */
-
-/* Wrapper */
+/* ================= Table ================= */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     margin-top: 20px;
+    border-radius: 6px;
 }
 
-/* Table */
-table {
-    min-width: 900px; /* يمنع تكسير الأعمدة */
-    border-collapse: collapse;
-}
-
-/* Scrollbar Styling */
 .table-wrapper::-webkit-scrollbar {
-    height: 8px;
+    height: 6px;
 }
 
 .table-wrapper::-webkit-scrollbar-track {
@@ -296,18 +178,222 @@ table {
     border-radius: 10px;
 }
 
-/* Mobile Enhancements */
-@media (max-width: 768px) {
+table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+table thead tr {
+    background-color: #2a2a2a;
+}
+
+table th {
+    padding: 12px 10px;
+    color: #00bcd4;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+table tbody tr:hover {
+    background-color: #252525;
+}
+
+/* ================= Table Action Buttons ================= */
+table button {
+    width: auto;
+    padding: 5px 14px;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.btn-update {
+    background-color: #4caf50 !important;
+    color: #fff !important;
+}
+
+.btn-update:hover {
+    background-color: #388e3c !important;
+}
+
+.btn-delete {
+    background-color: #f44336 !important;
+    color: #fff !important;
+}
+
+.btn-delete:hover {
+    background-color: #d32f2f !important;
+}
+
+/* ================= Pagination ================= */
+#pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+    padding-bottom: 10px;
+}
+
+#pagination button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.active-page {
+    background-color: #007c8a !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 2px #00bcd4;
+}
+
+/* ================= Modals ================= */
+.modal,
+.deleteAllModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #1e1e1e;
+    color: #fff;
+    width: 90%;
+    max-width: 420px;
+    padding: 28px 24px;
+    border-radius: 12px;
+    border: 1px solid #00bcd4;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    animation: modalFadeIn 0.25s ease;
+}
+
+.modal-content h2 {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #f0f0f0;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.modal-content button {
+    width: 45%;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#confirmDelete,
+#confirmDeleteAll {
+    background-color: #e53935;
+    color: #fff;
+}
+
+#confirmDelete:hover,
+#confirmDeleteAll:hover {
+    background-color: #c62828;
+}
+
+#cancelDelete,
+#cancelDeleteAll {
+    background-color: #424242;
+    color: #fff;
+}
+
+#cancelDelete:hover,
+#cancelDeleteAll:hover {
+    background-color: #616161;
+}
+
+@keyframes modalFadeIn {
+    from {
+        transform: translateY(-16px) scale(0.96);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    h2 {
+        font-size: 0.95rem;
+    }
+
+    .container {
+        width: 95%;
+        padding: 16px;
+    }
+
+    .price input {
+        flex: 1 1 100%;
+    }
+
+    .search {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    #searchByName,
+    #searchByCategory {
+        width: 100%;
+    }
 
     table th,
     table td {
-        white-space: nowrap;
-        font-size: 14px;
-        padding: 10px;
+        font-size: 0.8rem;
+        padding: 8px 6px;
     }
 
     table button {
-        padding: 6px 10px;
-        font-size: 13px;
+        padding: 4px 8px;
+        font-size: 0.78rem;
+    }
+
+    .modal-content {
+        padding: 20px 16px;
+    }
+
+    .modal-content button {
+        width: 100%;
+        margin: 4px 0;
+    }
+
+    #pagination button {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .container {
+        width: 100%;
+        border-radius: 0;
     }
 }
